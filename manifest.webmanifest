@@ -1,0 +1,9 @@
+{
+  "name": "KLFRS British Museum Alignment Finder",
+  "short_name": "BM Alignment",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#120c08",
+  "theme_color": "#ff5a00",
+  "icons": []
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KLFRS British Museum Alignment Finder</title>
+  <meta name="description" content="A KLFRS-aligned British Museum route app with 23 exhibits, room details, visit checkboxes and photo capture." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="sigil">K</div>
+    <div>
+      <p class="eyebrow">THE KLFRS PRESENTS</p>
+      <h1>British Museum Alignment Finder</h1>
+      <p class="subtitle">23 objects. One route. Ancient signals for those seeking direction.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div>
+        <h2>The Order Of Passage</h2>
+        <p>Start at Room 4, spiral through the Great Court, climb to the upper galleries, then descend into Mesopotamia, Iran and the Roman Empire. Check each exhibit, take a photograph, and let the route reveal itself.</p>
+      </div>
+      <div class="progressWrap">
+        <div class="progressLabel"><span id="count">0</span>/23 visited</div>
+        <div class="bar"><div id="barFill"></div></div>
+        <button id="resetBtn" type="button">Reset pilgrimage</button>
+      </div>
+    </section>
+
+    <section class="panel filterPanel">
+      <label for="search">Search exhibits, rooms or alignments</label>
+      <input id="search" type="search" placeholder="Try: map, death, game, threshold, Sutton Hoo…" />
+    </section>
+
+    <section id="exhibitList" class="cards" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <p>Unofficial KLFRS route tool. Gallery locations can change: check the British Museum map before setting out.</p>
+  </footer>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="order"></div>
+      <div class="cardContent">
+        <div class="topline">
+          <h3></h3>
+          <label class="visited"><input type="checkbox" /> Visited</label>
+        </div>
+        <p class="location"></p>
+        <p class="why"></p>
+        <details>
+          <summary>Field note</summary>
+          <p class="note"></p>
+        </details>
+        <div class="photoRow">
+          <label class="photoButton">Take / attach photograph
+            <input class="photoInput" type="file" accept="image/*" capture="environment" />
+          </label>
+          <img class="preview" alt="Photo preview" />
+          <button class="clearPhoto" type="button">Remove photo</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
